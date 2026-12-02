@@ -196,24 +196,25 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Mobile menu toggle: framed so it stays visible over photos and on white */}
+          {/* Mobile menu toggle: plain text and a small two-line icon, no button frame.
+              The 44px-tall hit area is kept for touch; the text colour follows the rest of the nav. */}
           <button
             ref={toggleRef}
             type="button"
             onClick={() => (mobile ? closeMobile() : setMobile(true))}
             aria-expanded={mobile}
             aria-controls="mobile-menu"
-            className={`flex h-11 items-center gap-2.5 rounded border pl-4 pr-3.5 text-sm font-medium transition-[background-color,border-color,color] duration-200 active:scale-[0.97] lg:hidden ${
-              light ? "border-white bg-white text-ink" : "border-line bg-white text-ink hover:border-ink"
+            className={`-mr-2 flex h-11 items-center gap-2 px-2 text-sm font-medium transition-colors duration-200 lg:hidden ${
+              light ? "text-white" : "text-ink"
             }`}
           >
             <span>{mobile ? "Close" : "Menu"}</span>
-            <span aria-hidden className="relative block h-3 w-[18px]">
+            <span aria-hidden className="relative block h-2 w-3.5">
               <span
-                className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${mobile ? "top-[5px] rotate-45" : "top-0"}`}
+                className={`absolute left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${mobile ? "top-[3.25px] rotate-45" : "top-0"}`}
               />
               <span
-                className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${mobile ? "top-[5px] -rotate-45" : "top-[10px]"}`}
+                className={`absolute left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${mobile ? "top-[3.25px] -rotate-45" : "top-[6.5px]"}`}
               />
             </span>
           </button>
